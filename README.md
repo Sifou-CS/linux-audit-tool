@@ -156,6 +156,11 @@ bash main.sh --auto
 > runs `send_integrated_report()` then exits. This is how cron jobs
 > call the script automatically without any user interaction.
 
+
+### Help page - Get a general help about using the tool:
+```bash
+bash main.sh --help
+```
 ---
 
 ### Main Menu
@@ -171,8 +176,9 @@ bash main.sh --auto
 1) Software Information   → View or generate software & OS reports
 2) Hardware Information   → View or generate hardware reports
 3) Network Status         → View network interfaces and connectivity
-4) Remote Report Menu     → Send reports via SSH/SCP or schedule cron
-5) Exit                   → Exit the tool
+4) Send / Schedule Report → Send reports via SSH/SCP or schedule cron
+5) Help                   → Display usage information
+6) Exit                   → Exit the tool
 ```
 
 ---
@@ -181,9 +187,9 @@ bash main.sh --auto
 ```
 ===== Software Information =====
 1) Basic Information    → Quick overview: OS, Kernel, Uptime, Services
-2) Detailed Information → Full audit: Packages, Ports, Processes, Logins
+2) Detailed Information → Full audit: Packages, Ports, Processes, Logins, Updates
 3) Generate Report      → Save as TXT / HTML or send via Email
-4) Exit
+4) Back
 ```
 
 ---
@@ -194,7 +200,7 @@ bash main.sh --auto
 1) Basic Information    → CPU, RAM, Disk, GPU, Network interfaces
 2) Detailed Information → Full audit: Thermal, BIOS, USB, Virtualization
 3) Generate Report      → Save as TXT / HTML or send via Email
-4) Exit
+4) Back
 ```
 
 ---
@@ -202,13 +208,13 @@ bash main.sh --auto
 ### Remote Report Menu
 ```
 ==========================================
-        REPORT MANAGEMENT
+        REPORT DELIVERY MANAGER
 ==========================================
-1) Send Report via SSH      → Build full report and send via SSH
-2) Send Report via SCP      → Build full report and transfer via SCP
-3) Schedule Hourly Delivery → Auto-send every hour using cron
-4) Schedule Daily Delivery  → Auto-send every day at 00:00 using cron
-5) STOP All Automated Deliveries → Remove all cron jobs for this script
+1) Send report now (SSH pipe)      → Build full report and send via SSH
+2) Send report now (SCP file copy) → Build full report and transfer via SCP
+3) Schedule hourly (every hour via cron)
+4) Schedule daily (midnight via cron)
+5) Stop all automated deliveries   → Remove all cron jobs for this script
 6) Back to Main Menu
 ```
 
@@ -216,9 +222,10 @@ bash main.sh --auto
 
 ### Generate Report Menu
 ```
-1) Save locally (TXT)  → Saves report to ~/reports/txt/
-2) Save locally (HTML) → Saves report to ~/reports/html/
-3) Send via Email      → Generates TXT report and sends via msmtp
+------ Hardware/Software Report Menu ------
+1) Save as TXT (local)
+2) Save as HTML (local)
+3) Save as TXT and send via email
 4) Return
 ```
 
